@@ -49,14 +49,19 @@ Open `crowpanel_7_case.sc` to edit the case and frame. With the local assembly, 
 
 ## Case and frame
 
-- Case outside 181.1 × 108.2 mm, 20.9 mm deep; the frame stands 1.35 mm above the glass front, for a
-  total thickness of 21.85 mm.
-- Case walls 1.6 mm, back wall 1.7 mm, 0.5 mm gap round the PCB. The frame fits inside the case's rim
-  with 0.25 mm per side.
+- Case outside 181.1 × 108.2 mm, 20.9 mm deep. The frame's plate has the same outline and rests on the
+  case rim; its front is 1.4 mm above the glass front, for a total thickness of 21.9 mm.
+- Case walls 1.6 mm, back wall 1.7 mm, 0.5 mm gap round the PCB.
 - PCB mounting: four Ø6 standoffs at the PCB's corner holes, from the back wall up to the PCB back, with
   Ø2.5 pilot holes for the self-tapping screws. The frame's corner posts come down onto the PCB front,
   trimmed clear of the glass, with M3 clearance holes and 90° countersinks.
-- Frame: a 1 mm plate 0.35 mm above the glass that covers 1 mm of the glass border all round.
+- Frame: a 1 mm plate 0.4 mm above the glass that covers 1 mm of the glass border all round. A 1.2 mm
+  skirt goes down inside the case wall, 0.25 mm clear of it, to 5 mm below the glass front; it stiffens
+  the frame and locates it in the case. On the +Y side, from X −16 to 60, the skirt is cut back to a
+  1 mm lip below the plate, with 2 mm rounds at the notch's corners: the display and touch flex cables
+  fold round the glass edge there, and the real cables are a little wider than the vendor model.
+- The case rim's outer edge, the frame plate's front and back outer edges and the window's front edge
+  are rounded 0.4 mm, so the seam between case and frame is a small V.
 - Back openings, sized from the parts with a margin: the 2×20 header, the two 4-pin connectors, the
   4-pin 2.5 mm connector, the slide switch, the two LEDs, access holes for the two buttons, two
   microphone holes, and a notch through the side wall for the two 1×7 pin headers (as in Kern's case).
@@ -69,11 +74,11 @@ Open `crowpanel_7_case.sc` to edit the case and frame. With the local assembly, 
 - Printing: the case prints on its back, which has a 1 mm chamfer round its outer edge; the frame
   prints face down, so turn it over in the slicer.
 
-The parts are driven by 48 named user parameters (Parameters table, each with a comment), among them
-`fit`, `wall`, `floor_t`, `depth`, `rim_lift`, `standoff_d`, `pilot_d`, `frame_gap`, `plate_gap`,
-`plate_t`, `lip`, `post_d`, `usb_w`, `usb_h`, `sd_w`, `cam_y`, `cam_seat`, `grille_n` and
-`grille_pitch`. The board-derived values (PCB, glass, holes, connector positions) were measured on the
-vendor STEP.
+The parts are driven by 53 named user parameters (Parameters table, each with a comment), among them
+`fit`, `wall`, `floor_t`, `depth`, `rim_lift`, `standoff_d`, `pilot_d`, `frame_gap`, `plate_t`, `lip`,
+`post_d`, `skirt_t`, `skirt_depth`, `cable_notch_x1`, `cable_notch_x2`, `cable_lip`, `usb_w`, `usb_h`,
+`sd_w`, `cam_y`, `cam_seat`, `grille_n` and `grille_pitch`. The board-derived values (PCB, glass,
+holes, connector positions) were measured on the vendor STEP.
 
 Coordinate frame for every part: origin at the centre of the glass front face, +Z toward the viewer,
 USB-C end at +X, the 2×20 header and microSD at +Y, the 4-pin connectors and the camera at -Y.
